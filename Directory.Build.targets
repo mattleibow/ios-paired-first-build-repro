@@ -1,0 +1,4 @@
+<Project>
+  <!-- ./repro.ps1 -MauiWorkaround sets ApplyMauiWorkaround=true. -->
+  <Import Project="workaround\MauiWorkaround.targets" Condition="'$(ApplyMauiWorkaround)' == 'true'" />
+</Project>

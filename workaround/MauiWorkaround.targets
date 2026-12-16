@@ -1,0 +1,9 @@
+<Project>
+  <!-- Same target as the dotnet/maui#41878 workaround: recreate the Static Web Assets
+       intermediate directory if something deleted it earlier in the build. -->
+  <Target Name="_MauiEnsureStaticWebAssetsIntermediateDirectory"
+          BeforeTargets="GenerateStaticWebAssetsPackFiles"
+          Condition="'$(IsPackable)' == 'true' and '$(_StaticWebAssetsIntermediateOutputPath)' != ''">
+    <MakeDir Directories="$(_StaticWebAssetsIntermediateOutputPath)" />
+  </Target>
+</Project>

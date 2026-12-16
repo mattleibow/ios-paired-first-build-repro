@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net11.0-ios</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>true</ImplicitUsings>
+    <SupportedOSPlatformVersion>15.0</SupportedOSPlatformVersion>
+  </PropertyGroup>
+
+  <!--
+    Minimal stand-in for any build step that creates a directory under obj/ once
+    (run-once target) and expects it to still exist later in the same build.
+    The ASP.NET Core Static Web Assets SDK does exactly this in
+    ResolveStaticWebAssetsConfiguration / GenerateStaticWebAssetsPackFiles.
+  -->
+  <Target Name="PrepareGeneratedDir">
+    <MakeDir Directories="$(IntermediateOutputPath)generated" />
+    <Message Importance="high" Text="REPRO: created $(IntermediateOutputPath)generated" />
+  </Target>
+
+  <Target Name="UseGeneratedDir" DependsOnTargets="PrepareGeneratedDir" BeforeTargets="CoreCompile">
+    <Error Condition="!Exists('$(IntermediateOutputPath)generated')"
+           Text="REPRO: $(IntermediateOutputPath)generated was created earlier in this build but has been deleted. _VerifyBuildSignature ran Clean in the middle of Build (dotnet/macios#27832)." />
+    <Message Importance="high" Text="REPRO: $(IntermediateOutputPath)generated still exists" />
+  </Target>
+</Project>

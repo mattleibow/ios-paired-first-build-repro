@@ -1,0 +1,6 @@
+<Project>
+  <PropertyGroup>
+    <!-- Version used in the original Visual Studio report. -->
+    <MauiVersion>11.0.20</MauiVersion>
+  </PropertyGroup>
+</Project>
